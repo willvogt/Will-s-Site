@@ -328,9 +328,10 @@ const P=[
  {no:'007',title:'Music Videos',kind:'Music Video',year:2025,role:'Director · Camera · Edit',img:'img/c-mv.jpg',ar:'3/4',
   lede:'Performance pieces and concert coverage for local artists.',
   films:[],page:'music-videos'},
- {no:'008',title:'Southerland Wedding',kind:'Wedding Film',year:2025,role:'Camera · Edit · Sound',img:'img/yt-Ht9anZiXQmc.jpg',ar:'16/9',
-  lede:'A wedding film and engagement session, shot like a feature and cut to feel like one.',
-  films:[['Southerland Wedding','Ht9anZiXQmc']],stills:[19,20,21,22],page:'weddings'},
+ {no:'008',title:'Weddings',kind:'Weddings',year:2025,role:'Film · Photo · Sound',img:'img/c-wed.jpg',ar:'3/4',
+  lede:'Wedding films and engagement photography. Each day is shot like a feature and cut to feel like one.',
+  films:[['Southerland Wedding','Ht9anZiXQmc']],stills:[19,20,21,22],page:'weddings',
+  filmsLabel:'Wedding Films',stillsLabel:'Wedding Photos',more:'See all wedding films ↗'},
  {no:'009',title:'Psychology Lessons',kind:'Education',year:2025,role:'Camera · Edit',img:'img/c-psych.jpg',ar:'3/4',
   lede:'A lecture series filmed for Seminole State College’s psychology department.',
   films:[],page:'psychology-tutorial'},
@@ -413,9 +414,9 @@ function openSheet(i){const p=P[i];
    <div><h2 id="sh-title">${p.title}</h2><p class="lede serif">${p.lede}</p>
    <dl class="mono"><div><dt>Year</dt><dd>${p.year}</dd></div><div><dt>Format</dt><dd>${p.kind}</dd></div><div><dt>Role</dt><dd>${p.role}</dd></div></dl>
    <div class="sheet-links">${p.films[0]?`<a class="btn" href="${yt(p.films[0][1])}" target="_blank" rel="noopener">▶ Watch ${p.films[0][0]}</a>`:''}
-    <a class="btn ghost" href="${OLD+p.page}" target="_blank" rel="noopener">${p.films.length?'More on this project ↗':'Watch the full project ↗'}</a></div></div></div>
-  ${films?`<div class="head" style="padding-top:28px"><h2>Screenings</h2></div><div class="reel-list">${films}</div>`:''}
-  ${stills?`<div class="head" style="padding-top:40px"><h2>Frames</h2></div><div class="sheet-stills">${stills}</div>`:''}
+    <a class="btn ghost" href="${OLD+p.page}" target="_blank" rel="noopener">${p.more||(p.films.length?'More on this project ↗':'Watch the full project ↗')}</a></div></div></div>
+  ${films?`<div class="head" style="padding-top:28px"><h2>${p.filmsLabel||'Screenings'}</h2></div><div class="reel-list">${films}</div>`:''}
+  ${stills?`<div class="head" style="padding-top:40px"><h2>${p.stillsLabel||'Frames'}</h2></div><div class="sheet-stills">${stills}</div>`:''}
   <div class="head" style="padding-top:56px;border:0"><span class="mono" style="color:var(--dim)">Up next</span><button class="btn ghost" type="button" id="nextBtn">WV–${next.no} ${next.title} →</button></div>`;
  body.querySelector('#close').onclick=()=>dlg.close();
  body.querySelector('#nextBtn').onclick=()=>{dlg.scrollTop=0;openSheet((i+1)%P.length)};
